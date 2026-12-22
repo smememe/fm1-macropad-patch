@@ -2,9 +2,14 @@
 
 ## Before you flash
 
+- **Only flash a unit that runs the official V15.** Units that run V16 (released 2026-10-21), or have ever run
+  it, have not been tested. There is a report that V15 no longer played correctly after going back from V16
+  ([m-vave/fm1_open#16](https://github.com/m-vave/fm1_open/issues/16)). If you do not know the version, do not flash.
 - This is an unofficial modification. Do not contact M-VAVE support about the patched firmware.
 - Flashing modified firmware may void your warranty. Flashing the official firmware back does not
   necessarily restore it.
+- Consider making a full backup of the unit first with [M-Flasher](https://github.com/jvitkauskas/m-flasher), a community tool.
+  The author has not tried it with this patched firmware.
 - Keep the USB cable connected and do not let the computer sleep during the update.
 - It has not been checked what happens to patches or sequences saved on the unit. Write down anything
   you need first.
@@ -20,14 +25,15 @@ The easiest way is to download the patched `FM-1-macropad.fwsc` from the
 [latest release](https://github.com/smememe/fm1-macropad-patch/releases/latest) and skip to step 3.
 It is the same file that step 2 produces. To make it yourself instead:
 
-Download `FM-1.fwsc` (V15) from the Downloads page of the official M-VAVE website.
+Download [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc) (V15) from M-VAVE's GitHub and rename it to `FM-1.fwsc`.
+The `FM-1.fwsc` on the Downloads page of the official website is now V16 and will not work.
 The patcher accepts only the file with this SHA-256:
 
 ```
 db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a
 ```
 
-If M-VAVE replaces the file, the patcher will refuse it. Please report that in Issues.
+The patcher refuses any other file, including V16.
 
 ## 2. Apply the patch
 
@@ -44,7 +50,7 @@ Both produce `FM-1-macropad.fwsc` with this SHA-256:
 Use M-UPGRADE, the official updater (the generic version on the M-VAVE Downloads page, Windows or macOS).
 
 1. Start M-UPGRADE and connect the FM-1 over USB. The unit should be shown as FM-1.
-   Its current firmware version does not matter.
+   Do not continue if it runs V16.
 2. Click "Select Firmware" and choose `FM-1-macropad.fwsc`. It should show "Firmware version:51".
 3. Click "Update Firmware" and wait until it reports completion (about 20–60 seconds).
    During the update the unit restarts in update mode and reconnects as a different USB device, then
@@ -67,7 +73,10 @@ ask where to connect it. Choose Windows. If it then asks for permission to conne
 
 ## 5. Revert
 
-Flash the official `FM-1.fwsc` with M-UPGRADE, the same way as above. This has been tested on macOS.
+Flash the official V15 ([`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc)) with M-UPGRADE, the same way as above. This has been tested on macOS.
+
+Do not use `FM-1.fwsc` from the Downloads page to revert: it is V16. Once V16 has been installed, V15 and the
+patched firmware may not work correctly again.
 
 ## If something goes wrong
 
@@ -76,5 +85,8 @@ Flash the official `FM-1.fwsc` with M-UPGRADE, the same way as above. This has b
 - **"A firmware that does not conform to the device was selected"**: no file is selected, or it is not an
   FM-1 file. Select `FM-1-macropad.fwsc` again.
 - **The update stopped halfway**: keep the cable connected, power-cycle the unit and try flashing again with
-  M-UPGRADE. The author has not experienced an interrupted update, and no recovery method beyond this is
-  known for this model.
+  M-UPGRADE. The author has not experienced an interrupted update.
+- **The unit misbehaves or does not start**: if it starts, flash the official firmware with M-UPGRADE
+  (V15 if it came from V15, V16 if it came from V16). If that does not help, try [M-Flasher](https://github.com/jvitkauskas/m-flasher),
+  a community recovery app for Windows, macOS and Linux. It is not made by the author of this patch,
+  and recovery is not guaranteed.

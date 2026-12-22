@@ -16,9 +16,11 @@ yourself by applying the patch to the official `FM-1.fwsc` (V15).
 > The prebuilt firmware is a modified version of the V15 recovery image that M-VAVE publishes under the Apache License 2.0 ([THIRD_PARTY.md](THIRD_PARTY.md)).
 
 > **Use at your own risk.** Flashing modified firmware may void your warranty.
-> A failed update can, in the worst case, leave the unit unusable (no recovery method for this model is known).
+> A failed update can, in the worst case, leave the unit unusable ([M-Flasher](https://github.com/jvitkauskas/m-flasher), a community tool, may be able to recover it, but there is no guarantee).
 > The software comes with no warranty, and the author is not liable for any damage arising from its use.
 > Read the notes in [docs/FLASHING.md](docs/FLASHING.md) before flashing.
+
+> **Only for an FM-1 running the official V15.** This has not been tested on units that run V16 (released 2026-10-21) or have ever run it, so do not flash those. There is a report that V15 no longer played correctly after going back from V16, even when V15 was flashed again ([m-vave/fm1_open#16](https://github.com/m-vave/fm1_open/issues/16)). If you do not know which version your unit runs, do not flash it.
 
 ## What it does
 
@@ -55,15 +57,15 @@ The FM-1 only sends MIDI notes, so you need an app that receives them and turns 
 ## What you lose
 
 - All synthesizer functions (patch selection and editing, sequencer, arpeggiator, etc.).
-- Flash the official firmware to get them back ([docs/FLASHING.md](docs/FLASHING.md)).
+- Flash the official V15 firmware to get them back ([docs/FLASHING.md](docs/FLASHING.md)).
 
 ## Requirements
 
-- An M-VAVE FM-1
+- An M-VAVE FM-1 running the official V15
 - The patched firmware `FM-1-macropad.fwsc` (download it from the [latest release](https://github.com/smememe/fm1-macropad-patch/releases/latest))
 - The official updater M-UPGRADE (Windows / macOS; the generic version on the M-VAVE Downloads page)
 - Only if you want to apply the patch yourself:
-  - The official firmware V15: `FM-1.fwsc` from the M-VAVE Downloads page. The patcher accepts only the file with SHA-256 `db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a`. If M-VAVE replaces this file, the patcher will stop working.
+  - The official firmware V15: [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc) from M-VAVE's GitHub. `FM-1.fwsc` on the Downloads page is now V16 and will not work. The patcher accepts only the file with SHA-256 `db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a`. Rename the downloaded file to `FM-1.fwsc`.
   - A web browser (Chrome, Edge, Safari, etc.) or Python 3.9 or later
 
 ## Usage
@@ -101,7 +103,7 @@ If anything does not match, nothing is produced. The output always has SHA-256
 
 ### 2. Flash it
 
-1. Start M-UPGRADE and connect the FM-1 over USB. Check that the unit is shown as FM-1 (its current firmware version does not matter).
+1. Start M-UPGRADE and connect the FM-1 over USB. Check that the unit is shown as FM-1. Do not continue if it runs V16.
 2. Click "Select Firmware" and choose `FM-1-macropad.fwsc`. It should show "Firmware version:51".
 3. Click "Update Firmware" and wait until it reports completion (about 20–60 seconds). The unit restarts by itself.
 4. In your shortcut app (see "Apps for assigning shortcuts" above), assign a shortcut to one key and check that pressing it works.
@@ -111,17 +113,20 @@ If you are asked where to connect it, choose Windows, and allow the connection i
 
 ## Reverting
 
-Flash the official `FM-1.fwsc` with M-UPGRADE.
+Flash the official V15 ([`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc)) with M-UPGRADE.
+
+Do not use `FM-1.fwsc` from the M-VAVE Downloads page to revert: it is V16. Once V16 has been installed, V15 and this patched version may not work correctly again.
 
 ## Troubleshooting
 
-- **The patcher stops with a SHA-256 mismatch**: the input is not the official V15 `FM-1.fwsc`. This also happens if M-VAVE replaces the file on their site; please report it in Issues.
+- **The patcher stops with a SHA-256 mismatch**: the input is not the official V15. `FM-1.fwsc` on the Downloads page is V16, so it stops there. See "Requirements" for where to get V15.
 - **M-UPGRADE does not find the unit**: reconnect the USB cable and restart M-UPGRADE. Close any other MIDI app that may be holding the device.
 - **"A firmware that does not conform to the device was selected"**: no file is selected, or it is not an FM-1 file. Select `FM-1-macropad.fwsc` again.
 - **The update stopped halfway**: keep USB connected, power-cycle the unit, and try flashing again with M-UPGRADE (the author has not tested an interrupted update).
+- **The unit misbehaves or does not start after flashing**: if it starts, flash the official firmware with M-UPGRADE (V15 if it came from V15, V16 if it came from V16). If that does not help, try [M-Flasher](https://github.com/jvitkauskas/m-flasher), a community recovery app for Windows, macOS and Linux. It can back up and restore everything on the unit, so consider making a backup before you flash. The author has not tried it with this patched firmware and cannot guarantee that it works.
 - **A shortcut does not fire**: check whether the unit sends notes with the [input monitor](https://smememe.github.io/fm1-macropad-patch/monitor.html) (Chrome / Edge) or a MIDI monitor app (e.g. [MIDI Monitor](https://www.snoize.com/midimonitor/) on macOS or [MIDI-OX](http://www.midiox.com/) on Windows).
   If it does, check your shortcut app (velocity conditions, etc.). If it does not, suspect the flashing or the connection.
-- **Going back to stock**: flash the official `FM-1.fwsc` with M-UPGRADE.
+- **Going back to stock**: see "Reverting" above.
 
 ## Support
 

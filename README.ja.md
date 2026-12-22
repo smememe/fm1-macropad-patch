@@ -10,7 +10,9 @@ M-VAVE FM-1 の公式ファームウェア V15 に当てる非公式パッチ。
 
 > **非公式の改造で、M-VAVE とは関係がない**。M-VAVE の承認も支援も受けていない。M-VAVE と FM-1 は各権利者の商標または製品名である。添付のファームウェアは、M-VAVE が Apache License 2.0 で公開している V15 の復旧用イメージを改変したものである（[THIRD_PARTY.md](THIRD_PARTY.md)）。
 
-> **自己責任で使うこと**。改造したファームウェアを書き込むと、メーカー保証を受けられなくなる場合がある。書き込みに失敗すると、最悪の場合は本体が使えなくなる（この機種の復旧方法は確立していない）。このソフトウェアは無保証で、使用によって生じた損害について作者は責任を負わない。書き込みの前に [docs/FLASHING.md](docs/FLASHING.md) の注意を読むこと。
+> **自己責任で使うこと**。改造したファームウェアを書き込むと、メーカー保証を受けられなくなる場合がある。書き込みに失敗すると、最悪の場合は本体が使えなくなる（有志が作った [M-Flasher](https://github.com/jvitkauskas/m-flasher) で復旧できる場合があるが、必ず直るとは限らない）。このソフトウェアは無保証で、使用によって生じた損害について作者は責任を負わない。書き込みの前に [docs/FLASHING.md](docs/FLASHING.md) の注意を読むこと。
+
+> **公式 V15 が入っている FM-1 専用**。V16（2026-10-21 公開）が入っている本体や、一度でも V16 にした本体では動作を確かめていないので、書き込まないこと。V16 から V15 に戻すと、V15 を書き直しても音が正しく出なくなったという報告がある（[m-vave/fm1_open#16](https://github.com/m-vave/fm1_open/issues/16)）。今の版がわからない場合も書き込まないこと。
 
 ## できること
 
@@ -47,15 +49,15 @@ FM-1 は MIDI のノートを送るだけなので、受け取ってショート
 ## 失うもの
 
 - シンセサイザーとしての操作（音色の選択・編集、シーケンサー、アルペジエーターなど）はすべて使えなくなる
-- 公式ファームウェアを書き戻せば元に戻る（[docs/FLASHING.md](docs/FLASHING.md)）
+- 公式ファームウェア V15 を書き戻せば元に戻る（[docs/FLASHING.md](docs/FLASHING.md)）
 
 ## 必要なもの
 
-- M-VAVE FM-1 本体
+- M-VAVE FM-1 本体（公式 V15 が入っているもの）
 - 改造済みのファームウェア `FM-1-macropad.fwsc`（[最新のリリース](https://github.com/smememe/fm1-macropad-patch/releases/latest) からダウンロードする）
 - 公式の書き込みアプリ M-UPGRADE（Windows / macOS。M-VAVE の Downloads ページにある汎用版）
 - 自分でパッチを当てて作る場合だけ、次の 2 つも要る
-  - 公式ファームウェア V15：M-VAVE の Downloads ページにある `FM-1.fwsc`。パッチャーは SHA-256 が `db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a` のものだけを受け付ける。M-VAVE がこのファイルを差し替えると、パッチャーは使えなくなる
+  - 公式ファームウェア V15：M-VAVE の GitHub にある [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc)。Downloads ページの `FM-1.fwsc` は V16 に替わったので使えない。パッチャーは SHA-256 が `db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a` のものだけを受け付ける。ダウンロードしたら、ファイル名を `FM-1.fwsc` に変えておく
   - ブラウザ（Chrome・Edge・Safari など）か Python 3.9 以上
 
 ## 使い方
@@ -88,7 +90,7 @@ python3 fm1patch.py FM-1.fwsc -o FM-1-macropad.fwsc
 
 ### 2. 書き込む
 
-1. M-UPGRADE を起動し、本体を USB でつなぐ。本体が FM-1 として表示されることを確かめる（本体の今の版数は問わない）
+1. M-UPGRADE を起動し、本体を USB でつなぐ。本体が FM-1 として表示されることを確かめる。本体に V16 が入っている場合は書き込まない
 2. 「Select Firmware」で `FM-1-macropad.fwsc` を選ぶ。「Firmware version:51」と表示される
 3. 「Update Firmware」を押し、完了の表示が出るまで待つ（20〜60 秒ほど）。本体は自動で再起動する
 4. ショートカット用のアプリ（下の「ショートカットを割り当てるアプリの例」）で鍵盤一つにショートカットを割り当て、押して動くことを確かめる
@@ -97,16 +99,19 @@ python3 fm1patch.py FM-1.fwsc -o FM-1-macropad.fwsc
 
 ## 元に戻す
 
-M-UPGRADE で公式の `FM-1.fwsc` を書き込めば元に戻る。
+M-UPGRADE で公式の V15（[`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc)）を書き込めば元に戻る。
+
+M-VAVE の Downloads ページにある `FM-1.fwsc` は V16 なので、元に戻す用には使わないこと。V16 を入れると、V15 やこの改造版に正しく戻せなくなることがある。
 
 ## 困ったとき
 
-- **パッチャーが SHA-256 の不一致で止まる**：入力が公式 V15 の `FM-1.fwsc` ではない。M-VAVE が配布ファイルを差し替えた場合もこうなる。その場合は Issues で知らせてほしい
+- **パッチャーが SHA-256 の不一致で止まる**：入力が公式 V15 ではない。Downloads ページの `FM-1.fwsc` は V16 なのでこうなる。V15 の入手先は「必要なもの」を参照
 - **M-UPGRADE が本体を見つけない**：USB ケーブルを挿し直し、M-UPGRADE を起動し直す。ほかの MIDI アプリが本体をつかんでいれば閉じる
 - **「A firmware that does not conform to the device was selected」と出る**：ファイルが選ばれていないか、FM-1 用でない。`FM-1-macropad.fwsc` を選び直す
 - **書き込みが途中で止まった**：USB をつないだまま本体の電源を入れ直し、M-UPGRADE でもう一度書き込みを試す（作者は途中で止まった場合を試していない）
+- **書き込んだ後、本体の動きがおかしい・起動しない**：起動するなら、M-UPGRADE で公式ファームウェアを書き込む（もともと V15 なら V15、V16 なら V16）。直らない場合は、有志が作った復旧用アプリ [M-Flasher](https://github.com/jvitkauskas/m-flasher)（Windows / macOS / Linux）を試す。本体の中身を丸ごと控えて戻せるので、心配な場合は書き込む前に控えを取っておくとよい。作者はこの改造版と M-Flasher の組み合わせを試しておらず、動作は保証しない
 - **ショートカットが動かない**：[入力モニター](https://smememe.github.io/fm1-macropad-patch/monitor.html)（Chrome・Edge）か MIDI モニターのアプリ（macOS は [MIDI Monitor](https://www.snoize.com/midimonitor/)、Windows は [MIDI-OX](http://www.midiox.com/) など）で、本体からノートが届いているか確かめる。届いていればショートカット側のアプリの設定（ベロシティ条件など）を見直す。届いていなければ本体側（書き込み・接続）を疑う
-- **元に戻したい**：M-UPGRADE で公式の `FM-1.fwsc` を書き込む
+- **元に戻したい**：上の「元に戻す」を参照
 
 ## サポート
 
