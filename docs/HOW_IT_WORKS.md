@@ -4,6 +4,9 @@ A short summary of the analysis behind the patch. The firmware container and the
 first worked out in [AL-255/FM-1-RE](https://github.com/AL-255/FM-1-RE); this project builds on that work
 and ports the macropad changes to the official V15 firmware.
 
+The sections below describe v1.1.0. v2.0.0 handles keys, buttons and knobs the same way; what differs is in
+"What v2.0.0 changes" at the end.
+
 ## The firmware file
 
 The FM-1 uses a JieLi SoC. `FM-1.fwsc` is a JieLi firmware container:
@@ -58,3 +61,13 @@ other pins and happens before this point, so input is not affected.
 
 Patch N replaces the "display on" command in the display initialisation with "display off". The panel shows
 nothing, but the backlight is not changed, so the screen still glows faintly.
+
+## What v2.0.0 changes
+
+- **Display**: the stock screens are no longer drawn. At startup the display is filled with black. Two commands were
+  added to the device's MIDI SysEx commands: 22 draws one line of an image, and 23 sets the brightness.
+  Patty sends pictures with them over USB.
+- **Backlight**: the key scan interrupt was rewritten to read the keys and also switch the backlight, so the brightness
+  can be set to 100, 50 or 25%. The backlight is never turned off completely, and it is switched on before flash is written.
+- **LEDs**: the rewritten interrupt keeps every LED off, so the v1.1.0 patches P1 and P2 are not needed.
+- **Version string**: `FM-1_006` has the same digit sum as `FM-1_015`.

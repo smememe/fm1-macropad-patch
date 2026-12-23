@@ -7,6 +7,7 @@
     en: {
       title: 'FM-1 Macropad Patch',
       lead: 'Turns the official M-VAVE FM-1 firmware V15 into macropad firmware: every button, key and knob sends a MIDI note.',
+      newer: 'This page makes the older v1.1.0. Get v2.0.0, which can also show pictures on the display, from the release page.',
       local: 'Everything runs inside this page. Your file is not uploaded anywhere.',
       warnTitle: 'Before you start',
       warn1: 'Unofficial and not affiliated with M-VAVE.',
@@ -43,6 +44,7 @@
     ja: {
       title: 'FM-1 マクロパッド化パッチ',
       lead: 'M-VAVE FM-1 の公式ファームウェア V15 を、ボタン・鍵盤・ノブのすべてが MIDI のノートを送るマクロパッド用に書き換えます。',
+      newer: 'このページで作れるのは、前のバージョンの v1.1.0 です。画面に絵も出せる v2.0.0 は、配布ページからダウンロードしてください。',
       local: '処理はすべてこのページの中で行います。選んだファイルはどこにも送信されません。',
       warnTitle: '使う前に',
       warn1: '非公式の改造です。M-VAVE とは関係ありません。',

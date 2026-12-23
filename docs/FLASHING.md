@@ -1,4 +1,8 @@
-# Flashing, checking and reverting
+# Flashing v1.1.0 (older version)
+
+**For v2.0.0, follow the [README](../README.md) ([日本語](../README.ja.md)). This page is only for v1.1.0**, the older version
+that leaves the display off. The button names below are those of an older M-UPGRADE. In newer versions they are
+"Select firmware" and "Start upgrade".
 
 ## Before you flash
 
@@ -15,14 +19,14 @@
   you need first.
 - After patching, the unit's settings screen can no longer be reached. Change settings such as velocity
   with the official firmware before flashing.
-- Only the environments listed in the README under "Tested environments" have been tried.
+- Only M-UPGRADE for macOS and for Windows (Windows 11 on ARM in Parallels) has been tried.
 - If you give away or sell a patched unit, tell the new owner it is modified.
 - Following the laws of your country or region, and the manufacturer's terms, is your responsibility.
 
 ## 1. Get the official firmware
 
 The easiest way is to download the patched `FM-1-macropad.fwsc` from the
-[latest release](https://github.com/smememe/fm1-macropad-patch/releases/latest) and skip to step 3.
+[v1.1.0 release](https://github.com/smememe/fm1-macropad-patch/releases/tag/v1.1.0) and skip to step 3.
 It is the same file that step 2 produces. To make it yourself instead:
 
 Download [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc) (V15) from M-VAVE's GitHub and rename it to `FM-1.fwsc`.
