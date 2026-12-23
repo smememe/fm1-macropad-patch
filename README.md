@@ -198,8 +198,8 @@ Bug reports are welcome in [Issues](../../issues). This is a personal hobby proj
 ## For developers
 
 - Every change in v2.0.0 is listed in [docs/PATCHES.md](docs/PATCHES.md). [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) explains how it works
-- `fm1patch.py` and the [patcher page](https://smememe.github.io/fm1-macropad-patch/) make v1.1.0 only. They cannot make v2.0.0. See [docs/FLASHING.md](docs/FLASHING.md)
-- The browser patcher (`docs/index.html`) and the input monitor (`docs/monitor.html`) are built from `web/src/`: `python3 web/export_patches.py && python3 web/build_web.py`
+- `fm1patch.py` makes v1.1.0 only. It cannot make v2.0.0. See [docs/FLASHING.md](docs/FLASHING.md)
+- The landing page (`docs/index.html`) and the input monitor (`docs/monitor.html`) are built from `web/src/`: `python3 web/build_web.py`. The browser patcher is no longer available
 - Tests need the official V15: `FM1_FWSC=/path/to/FM-1_015.fwsc python3 tests/test_patch.py` and `node tests/test_web.cjs /path/to/FM-1_015.fwsc`
 
 ## Acknowledgements

@@ -1,7 +1,7 @@
 # Patch list
 
 - [v2.0.0](#v200) reports `FM-1_006` and can show pictures on the display. Use this one.
-- [v1.1.0](#v110) reports `FM-1_051` and leaves the display off. `fm1patch.py` and the browser patcher make this version.
+- [v1.1.0](#v110) reports `FM-1_051` and leaves the display off. `fm1patch.py` makes this version.
 
 Offsets are inside `app.bin`, the application image obtained by decrypting the official V15
 [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc).

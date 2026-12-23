@@ -43,9 +43,8 @@ The patcher refuses any other file, including V16.
 
 ## 2. Apply the patch
 
-Either open the [browser patcher](https://smememe.github.io/fm1-macropad-patch/) and choose `FM-1_015.fwsc`,
-or run `python3 fm1patch.py FM-1_015.fwsc` (`py` instead of `python3` on Windows).
-Both produce `FM-1-macropad.fwsc` with this SHA-256:
+Run `python3 fm1patch.py FM-1_015.fwsc` (`py` instead of `python3` on Windows).
+It produces `FM-1-macropad.fwsc` with this SHA-256:
 
 ```
 4192103baeef0b4601a60e0ec55cd517371ec9834ce2e6b2964647e22aa98641

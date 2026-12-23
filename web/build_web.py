@@ -3,7 +3,7 @@
 
     python3 web/build_web.py
 
-    docs/index.html    the patcher
+    docs/index.html    links to the README, the release and the input monitor (it replaced the browser patcher)
     docs/monitor.html  the input monitor (Web MIDI; Chrome / Edge)
 
 The Content-Security-Policy allows only each page's own script and style (by hash) and blocks
@@ -18,7 +18,7 @@ SRC = HERE / "src"
 DOCS = HERE.parent / "docs"
 
 PAGES = {
-    "index.html": ("template.html", ["patches.js", "fm1patch.js", "ui.js"], ["style.css"]),
+    "index.html": ("template.html", ["ui.js"], ["style.css"]),
     "monitor.html": ("monitor.html", ["fm1layout.js", "monitor.js"], ["style.css", "monitor.css"]),
 }
 

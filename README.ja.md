@@ -197,8 +197,8 @@ Downloads ページの `FM-1.fwsc` (V16) は使わない。
 ## 開発する人へ
 
 - v2.0.0 で書き換えた所の一覧は [docs/PATCHES.md](docs/PATCHES.md)、仕組みは [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) (どちらも英語)
-- `fm1patch.py` と[パッチャーのページ](https://smememe.github.io/fm1-macropad-patch/)で作れるのは v1.1.0 だけ。v2.0.0 は作れない。使い方は [docs/FLASHING.md](docs/FLASHING.md) (英語)
-- ブラウザ版 (`docs/index.html`) と入力モニター (`docs/monitor.html`) は `web/src/` から作る: `python3 web/export_patches.py && python3 web/build_web.py`
+- `fm1patch.py` で作れるのは v1.1.0 だけ。v2.0.0 は作れない。使い方は [docs/FLASHING.md](docs/FLASHING.md) (英語)
+- 案内のページ (`docs/index.html`) と入力モニター (`docs/monitor.html`) は `web/src/` から作る: `python3 web/build_web.py`。ブラウザで動くパッチャーの公開は終了した
 - テストには公式 V15 が要る: `FM1_FWSC=/path/to/FM-1_015.fwsc python3 tests/test_patch.py` と `node tests/test_web.cjs /path/to/FM-1_015.fwsc`
 
 ## 謝辞
