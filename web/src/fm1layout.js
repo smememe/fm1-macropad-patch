@@ -16,14 +16,14 @@ var FM1Layout = (function () {
 
   var TEXT = {
     en: {
-      title: 'FM-1 Macropad Patch: note numbers (MIDI channel 1)',
+      title: 'FM-1 Macropad: note numbers (MIDI channel 1)',
       legend: 'Buttons and keys: note-on when pressed, note-off when released.   Knobs: clockwise / counter-clockwise (note-on only).',
-      master: 'no MIDI', screen: 'display\n(off)'
+      master: 'no MIDI', screen: 'display'
     },
     ja: {
-      title: 'FM-1 マクロパッド化パッチ：ノート番号（MIDI チャンネル 1）',
+      title: 'FM-1 ノート番号 (MIDI チャンネル 1)',
       legend: 'ボタン・鍵盤：押すとノートオン、離すとノートオフ。　ノブ：時計回り / 反時計回り（ノートオンのみ）',
-      master: 'MIDIなし', screen: '画面\n（消灯）'
+      master: 'MIDIなし', screen: '画面'
     }
   };
 
