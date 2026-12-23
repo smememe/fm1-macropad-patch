@@ -180,7 +180,7 @@ These results are from one FM-1 owned by the author (bought in August 2026). Sin
 | [macOS] All 55 inputs, the screen, 3 brightness levels, waking from sleep                                     | Tested                                                                           |
 | [Windows] All 55 inputs, the screen, 3 brightness levels (Windows 11 on ARM in Parallels)                     | Tested                                                                           |
 | [Windows] Waking from sleep                                                                                   | Not tested                                                                       |
-| Starting up after the device is turned off and on again \*1                                                       | Not tested on a real device                                                      |
+| Starting up after the device is turned off and on again                                                       | Not tested on a real device \*1                                                      |
 | FM-1 units with different parts, sold since autumn 2026                                                       | Not tested                                                                       |
 | [macOS] M-UPGRADE v3.11.1211: V15 → v2.0.0 and v2.0.0 → V15                                                   | Tested (when going back to V15, only the final check failed, with error -304)     |
 | [macOS] M-UPGRADE v3.11.1211: v1.1.0 → v2.0.0                                                                 | Tested                                                                           |
