@@ -6,9 +6,11 @@ that leaves the display off. The button names below are those of an older M-UPGR
 
 ## Before you flash
 
-- **Only flash a unit that runs the official V15.** Units that run V16 (released 2026-10-21), or have ever run
-  it, have not been tested. There is a report that V15 no longer played correctly after going back from V16
-  ([m-vave/fm1_open#16](https://github.com/m-vave/fm1_open/issues/16)). If you do not know the version, do not flash.
+- **Only flash a unit that runs the official V15 and has never run V16** (released 2026-10-21). **Do not flash a unit
+  that has ever run V16, even if it was put back to V15.** There is a report that V15 no longer played correctly after
+  going back from V16 ([m-vave/fm1_open#16](https://github.com/m-vave/fm1_open/issues/16)).
+- The current version does not show whether V16 was installed before. If you do not know what the unit has run, for
+  example because you bought it used, do not flash.
 - This is an unofficial modification. Do not contact M-VAVE support about the patched firmware.
 - Flashing modified firmware may void your warranty. Flashing the official firmware back does not
   necessarily restore it.
@@ -29,8 +31,8 @@ The easiest way is to download the patched `FM-1-macropad.fwsc` from the
 [v1.1.0 release](https://github.com/smememe/fm1-macropad-patch/releases/tag/v1.1.0) and skip to step 3.
 It is the same file that step 2 produces. To make it yourself instead:
 
-Download [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc) (V15) from M-VAVE's GitHub and rename it to `FM-1.fwsc`.
-The `FM-1.fwsc` on the Downloads page of the official website is now V16 and will not work.
+Download [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc) (V15) from M-VAVE's GitHub. Keep the file name as it is.
+Do not use the `FM-1.fwsc` on the Downloads page of the official website: it is now V16 and will not work.
 The patcher accepts only the file with this SHA-256:
 
 ```
@@ -41,8 +43,8 @@ The patcher refuses any other file, including V16.
 
 ## 2. Apply the patch
 
-Either open the [browser patcher](https://smememe.github.io/fm1-macropad-patch/) and choose `FM-1.fwsc`,
-or run `python3 fm1patch.py FM-1.fwsc` (`py` instead of `python3` on Windows).
+Either open the [browser patcher](https://smememe.github.io/fm1-macropad-patch/) and choose `FM-1_015.fwsc`,
+or run `python3 fm1patch.py FM-1_015.fwsc` (`py` instead of `python3` on Windows).
 Both produce `FM-1-macropad.fwsc` with this SHA-256:
 
 ```
@@ -53,9 +55,10 @@ Both produce `FM-1-macropad.fwsc` with this SHA-256:
 
 Use M-UPGRADE, the official updater (the generic version on the M-VAVE Downloads page, Windows or macOS).
 
-1. Start M-UPGRADE and connect the FM-1 over USB. The unit should be shown as FM-1.
-   Do not continue if it runs V16.
-2. Click "Select Firmware" and choose `FM-1-macropad.fwsc`. It should show "Firmware version:51".
+1. Unplug every USB MIDI device except the FM-1, start M-UPGRADE and connect the FM-1 over USB. The unit should be
+   shown as FM-1. **Do not continue unless it runs V15 and has never run V16.**
+2. Click "Select Firmware" and choose `FM-1-macropad.fwsc`. It should show "Firmware version:51" ("Version 051" in newer
+   versions). This is the version of the file you chose, not of the unit. If it shows anything else, do not flash.
 3. Click "Update Firmware" and wait until it reports completion (about 20–60 seconds).
    During the update the unit restarts in update mode and reconnects as a different USB device, then
    restarts again with the new firmware.
@@ -90,7 +93,8 @@ patched firmware may not work correctly again.
   FM-1 file. Select `FM-1-macropad.fwsc` again.
 - **The update stopped halfway**: keep the cable connected, power-cycle the unit and try flashing again with
   M-UPGRADE. The author has not experienced an interrupted update.
-- **The unit misbehaves or does not start**: if it starts, flash the official firmware with M-UPGRADE
-  (V15 if it came from V15, V16 if it came from V16). If that does not help, try [M-Flasher](https://github.com/jvitkauskas/m-flasher),
+- **The unit misbehaves or does not start**: if it starts, flash the official V15 with M-UPGRADE. This firmware
+  is not for units that have ever run V16, but if you already flashed one that was on V16, flash the official V16
+  instead. If that does not help, try [M-Flasher](https://github.com/jvitkauskas/m-flasher),
   a community recovery app for Windows, macOS and Linux. It is not made by the author of this patch,
   and recovery is not guaranteed.

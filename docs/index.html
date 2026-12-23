@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oF1n7dE6mfRCsIoEIosDRBuN3rEiCqK4mmPVKfg71tw='; style-src 'sha256-Yjx1N4T/GrmYf47Fwh4jRkwu+U7LwGUMo6tkCJ23PoU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Cco+IE7yYLo5yEmEb57JOghpQkJVmwCVLVew/LWDPwU='; style-src 'sha256-Yjx1N4T/GrmYf47Fwh4jRkwu+U7LwGUMo6tkCJ23PoU='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FM-1 Macropad Patch</title>
 <style>:root {
@@ -466,7 +466,7 @@ if (typeof module !== 'undefined') module.exports = FM1Patch;
       warn1: 'Unofficial and not affiliated with M-VAVE.',
       warn2: 'Use at your own risk. Flashing modified firmware may void your warranty, and a failed update can leave the unit unusable.',
       warn3: 'The software comes with no warranty.',
-      warn4: 'Only for an FM-1 running the official V15. Do not flash a unit that runs V16 or has ever run it. If you do not know the version, do not flash.',
+      warn4: 'Only for an FM-1 running the official V15. Do not flash a unit that runs V16 or has ever run it. The current version does not show whether V16 was installed before. If you do not know what the unit has run, do not flash.',
       warnMore: 'Read the README first',
       step1: '1. Get the official firmware',
       step1Body: 'Download FM-1_015.fwsc (V15) from the GitHub page of M-VAVE. Do not use FM-1.fwsc on the M-VAVE Downloads page: it is now V16.',
@@ -486,8 +486,8 @@ if (typeof module !== 'undefined') module.exports = FM1Patch;
       errOther: 'The file has unexpected content. Nothing was produced. Please report it in Issues.',
       errRead: 'Could not read the file.',
       step4: '4. Flash it with M-UPGRADE',
-      step4a: 'Start M-UPGRADE (the official updater) and connect the FM-1 over USB.',
-      step4b: 'Click “Select firmware” and choose FM-1-macropad.fwsc. It should show “Version 051”.',
+      step4a: 'Unplug every USB MIDI device except the FM-1, start M-UPGRADE (the official updater) and connect the FM-1 over USB. Check that it shows “FM-1” and that “Current firmware” is 015. If not, do not flash.',
+      step4b: 'Click “Select firmware” and choose FM-1-macropad.fwsc. It should show “FM-1 · Version 051”. This is the version of the file you chose. If it shows anything else, do not flash.',
       step4c: 'Click “Start upgrade” and wait until it completes (about a minute). Do not unplug the cable.',
       step4d: 'All LEDs go dark. Assign shortcuts to the notes in your shortcut app.',
       monitor: 'To see which note each control sends, open the input monitor (Chrome / Edge).',
@@ -503,7 +503,7 @@ if (typeof module !== 'undefined') module.exports = FM1Patch;
       warn1: '非公式の改造です。M-VAVE とは関係ありません。',
       warn2: '自己責任でお使いください。改造したファームウェアを書き込むとメーカー保証を受けられなくなる場合があります。書き込みに失敗すると、本体が使えなくなるおそれがあります。',
       warn3: 'このソフトウェアは無保証です。',
-      warn4: '公式 V15 が入っている FM-1 専用です。V16 が入っている FM-1 や、一度でも V16 を入れた FM-1 には書き込まないでください。バージョンがわからない場合も書き込まないでください。',
+      warn4: '公式 V15 が入っている FM-1 専用です。V16 が入っている FM-1 や、一度でも V16 を入れた FM-1 には書き込まないでください。今のバージョン表示では、前に V16 を入れたことがあるかはわかりません。前に何が入っていたかわからない場合も書き込まないでください。',
       warnMore: '先に README をお読みください',
       step1: '1. 公式ファームウェアを入手する',
       step1Body: 'M-VAVE の GitHub のページから FM-1_015.fwsc (V15) をダウンロードします。M-VAVE の Downloads ページにある FM-1.fwsc は V16 に替わったので、使わないでください。',
@@ -523,8 +523,8 @@ if (typeof module !== 'undefined') module.exports = FM1Patch;
       errOther: 'ファイルの中身が想定と違うため、何も作成しませんでした。Issues でお知らせください。',
       errRead: 'ファイルを読み込めませんでした。',
       step4: '4. M-UPGRADE で書き込む',
-      step4a: '公式の書き込みアプリ M-UPGRADE を起動し、FM-1 を USB でつなぎます。',
-      step4b: '「Select firmware」で FM-1-macropad.fwsc を選びます。「Version 051」と表示されます。',
+      step4a: 'FM-1 以外の USB MIDI 機器を外し、公式の書き込みアプリ M-UPGRADE を起動して、FM-1 を USB でつなぎます。「FM-1」と表示され、「Current firmware」が 015 であることを確かめてください。違う場合は書き込まないでください。',
+      step4b: '「Select firmware」で FM-1-macropad.fwsc を選びます。「FM-1 · Version 051」と表示されます。これは選んだファイルのバージョンです。違う表示なら書き込まないでください。',
       step4c: '「Start upgrade」を押し、完了するまで待ちます (1分ほど)。途中でケーブルを抜かないでください。',
       step4d: 'LED がすべて消えます。ショートカット用のアプリで、各ノートにショートカットを割り当ててください。',
       monitor: 'どの入力が何番のノートを送るかは、入力モニター（Chrome・Edge）で確かめられます。',

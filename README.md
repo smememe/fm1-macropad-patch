@@ -79,8 +79,8 @@ Windows:
 
 1. Quit Patty, your DAW and any other app that uses MIDI. **Unplug every USB MIDI device except the FM-1** (other M-VAVE devices can also be offered as the one to flash)
 2. Connect the FM-1 over USB and start M-UPGRADE. Wait until "FM-1" and "Current firmware" appear (this can take about a minute)
-3. **Check the version on the device once more. Stop here if it runs V16, has ever run V16, or you are not sure**
-4. Click "Select firmware" and choose `FM-1-macropad-v2.0.0.fwsc`. "FM-1 · Version 006" appears under the file name. This is **the version of the file you chose**, not the version on the device
+3. **Check once more that "Current firmware" is `015` (the official V15) or `051` (v1.1.0 from this repository), and that the device has never run V16. If you cannot confirm both, stop here**
+4. Click "Select firmware" and choose `FM-1-macropad-v2.0.0.fwsc`. "FM-1 · Version 006" appears under the file name. **If it shows anything else, do not flash.** This is **the version of the file you chose**, not the version on the device
 5. Click "Start upgrade" and wait until "Upgrade complete. Verified FM-1\_006" appears (about 50 seconds on the author's setup). If nothing starts, wait a little and click again. Taking a long time does not by itself mean it failed
 6. The device restarts by itself. The screen stays black and all LEDs are off. This is normal
 
