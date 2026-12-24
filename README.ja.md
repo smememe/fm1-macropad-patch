@@ -203,6 +203,7 @@ Downloads ページの `FM-1.fwsc` (V16) は使わない。
 
 ## 謝辞
 
+- [M-VAVE](https://github.com/m-vave/fm1_open)：FM-1 のファームウェアと開発環境の公開。この改造は、公開されたファームウェアを元にしている
 - [AL-255/FM-1-RE](https://github.com/AL-255/FM-1-RE)：ファームウェアの構造と書き込みプロトコルの解析。この改造の出発点
 - [kagaimiq/jl-misctools](https://github.com/kagaimiq/jl-misctools)：JieLi のファームウェア形式の CRC と暗号処理 (MIT。`jltech/` に一部を同梱)
 

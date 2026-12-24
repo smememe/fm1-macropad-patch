@@ -204,6 +204,7 @@ Bug reports are welcome in [Issues](../../issues). This is a personal hobby proj
 
 ## Acknowledgements
 
+- [M-VAVE](https://github.com/m-vave/fm1_open): for publishing the FM-1 firmware and development environment. This mod is based on the firmware they released.
 - [AL-255/FM-1-RE](https://github.com/AL-255/FM-1-RE): analysis of the firmware structure and the update protocol. This work builds on it.
 - [kagaimiq/jl-misctools](https://github.com/kagaimiq/jl-misctools): CRC and cipher routines for JieLi firmware containers (MIT; partly bundled in `jltech/`).
 
