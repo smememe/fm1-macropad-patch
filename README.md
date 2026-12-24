@@ -2,7 +2,7 @@ English | [日本語](README.ja.md)
 
 # FM-1 Macropad Firmware v2.0.0 (unofficial)
 
-Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer. A total of 55 inputs (14 buttons, 27 keys, and 7 knobs turned either way) send USB-MIDI notes. The screen can show a clock, pictures and more, sent from Patty, an app on your computer.
+Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer. A total of 55 inputs (14 buttons, 27 keys, and 7 knobs turned either way) send USB-MIDI notes. The screen can show a clock, pictures and more, sent from [Patty](https://github.com/smememe/patty), an app for Mac and Windows by the same author.
 
 ## Check this before you flash
 
