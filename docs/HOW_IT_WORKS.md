@@ -4,8 +4,8 @@ A short summary of the analysis behind the patch. The firmware container and the
 first worked out in [AL-255/FM-1-RE](https://github.com/AL-255/FM-1-RE); this project builds on that work
 and ports the macropad changes to the official V15 firmware.
 
-The sections below describe v1.1.0. v2.0.0 handles keys, buttons and knobs the same way; what differs is in
-"What v2.0.0 changes" at the end.
+The sections below describe v1.1.0. v2.0.0 and v2.1.0 handle keys, buttons and knobs the same way; what differs is
+in "What v2.0.0 changes" and "What v2.1.0 changes" at the end.
 
 ## The firmware file
 
@@ -71,3 +71,12 @@ nothing, but the backlight is not changed, so the screen still glows faintly.
   can be set to 100, 50 or 25%. The backlight is never turned off completely, and it is switched on before flash is written.
 - **LEDs**: the rewritten interrupt keeps every LED off, so the v1.1.0 patches P1 and P2 are not needed.
 - **Version string**: `FM-1_006` has the same digit sum as `FM-1_015`.
+
+## What v2.1.0 changes
+
+- **LEDs**: command 24 sets each of the 14 buttons and 27 keys to off, dim or bright. The key scan interrupt outputs the
+  LED columns from that state. All LEDs are off at startup, and the firmware never lights one by itself.
+- **Display off**: command 23 can also turn the display off with the backlight at 25%. Patty uses this when the computer
+  sleeps and when it quits. The backlight is still never turned off completely.
+- **Octave**: the octave and transposition stored on the device are ignored, so the note numbers are always the same.
+- **Version string**: `FM-1_213` has the same digit sum as `FM-1_015`.

@@ -33,10 +33,47 @@ repository's THIRD_PARTY.md). That file is byte-identical to the official `FM-1.
   `LICENSE-Apache-2.0.txt` in the release. The firmware and its modifications are distributed under that license,
   not under the MIT License of this repository.
 - That repository has no NOTICE file at the commit above. Its THIRD_PARTY.md is included unchanged in the v2.0.0
-  release as `THIRD_PARTY-M-VAVE.md`. It covers the whole M-VAVE repository, so not every component in it is
+  and v2.1.0 releases as `THIRD_PARTY-M-VAVE.md`. It covers the whole M-VAVE repository, so not every component in it is
   necessarily part of the V15 image.
 - The original byte sequences listed in [docs/PATCHES.md](https://github.com/smememe/fm1-macropad-patch/blob/main/docs/PATCHES.md) and in `fm1patch.py` are
   excerpts of the same Apache-2.0 file, used to verify the input before patching.
+
+### v2.1.0 — `FM-1-macropad-v2.1.0.fwsc` (reports `FM-1_213`)
+
+SHA-256 `4ecec199011283bfc0541c32da2a08ef1ba5792f175e65991e8053dfb091a5a4`
+
+Same-length changes at 25 sites in the app area, 718 bytes in total. Offsets are inside the decrypted `app.bin`.
+
+| Offset | Bytes | Change |
+|---|---|---|
+| 0x04898 | 4 | Turn the LEDs off before the key scan starts |
+| 0x18E42 | 10 | Do not send the stock screens to the display |
+| 0x18E4C | 26 | Command 23: turn the display off or on |
+| 0x20FEC | 4 | Do not light the SAVE LED |
+| 0x2216C | 282 | Fill the display with black at startup; add commands 22 (draw one image line) and 23 (display brightness, on and off); dispatch command 24 (LEDs) |
+| 0x243A4 | 2 | Turn off the stock knob actions |
+| 0x243A6 | 4 | Include the buttons in the key numbering |
+| 0x243AA | 4 | Send every button to the note handler |
+| 0x2452C | 4 | Widen the key range accepted by the note handler |
+| 0x24556 | 8 | Ignore the stored octave and transposition |
+| 0x24574 | 6 | Note-on: keep sounding notes in reserved RAM |
+| 0x245A8 | 4 | Do not light an LED on note-on |
+| 0x24616 | 14 | Note-off: read from the same reserved RAM |
+| 0x246AC | 16 | Build a key event from a knob turn, including its direction |
+| 0x246BC | 60 | Add command 24 (LEDs), and the code that turns them off at startup |
+| 0x24A88 | 4 | Stop the HOME LED from blinking |
+| 0x25BCC | 4 | Call the knob code above |
+| 0x25BD0 | 4 | Remove two instructions that are no longer needed |
+| 0x28A0A | 6 | Check for commands 22, 23 and 24 before the stock commands |
+| 0x55EEC | 4 | Lower the heap ceiling by 256 bytes to reserve RAM |
+| 0x83F78 | 6 | Turn the backlight on before flash is written |
+| 0x8754E | 88 | Key scan: output the LED columns |
+| 0x87620 | 4 | Replace the stock pixel-write command with a no-op |
+| 0x886DE | 146 | Rewrite the key scan: read the keys, control the backlight, light the LEDs |
+| 0x8878C | 4 | Change the scan period from 10 to 32 frames |
+
+Also changed: the version string at 0x4EA64 (`FM-1_015` to `FM-1_213`), one padding byte in the EQ name
+(flash offset 0x9229A, 0xFF to 0xCB), and the checksums.
 
 ### v2.0.0 — `FM-1-macropad-v2.0.0.fwsc` (reports `FM-1_006`)
 

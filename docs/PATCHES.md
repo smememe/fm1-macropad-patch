@@ -1,11 +1,51 @@
 # Patch list
 
-- [v2.0.0](#v200) reports `FM-1_006` and can show pictures on the display. Use this one.
+- [v2.1.0](#v210) reports `FM-1_213` and can also light the LEDs and turn the display off. Use this one.
+- [v2.0.0](#v200) reports `FM-1_006` and can show pictures on the display.
 - [v1.1.0](#v110) reports `FM-1_051` and leaves the display off. `fm1patch.py` makes this version.
 
 Offsets are inside `app.bin`, the application image obtained by decrypting the official V15
 [`FM-1_015.fwsc`](https://github.com/m-vave/fm1_open/blob/HEAD/sdk/firmware/FM-1_015.fwsc).
 All changes keep the length, so the firmware size does not change.
+
+## v2.1.0
+
+718 bytes at 25 sites.
+
+| Offset | Bytes | Change |
+|---|---|---|
+| 0x04898 | 4 | Turn the LEDs off before the key scan starts |
+| 0x18E42 | 10 | Do not send the stock screens to the display |
+| 0x18E4C | 26 | Command 23: turn the display off or on |
+| 0x20FEC | 4 | Do not light the SAVE LED |
+| 0x2216C | 282 | Fill the display with black at startup; add commands 22 (draw one image line) and 23 (display brightness, on and off); dispatch command 24 (LEDs) |
+| 0x243A4 | 2 | Turn off the stock knob actions |
+| 0x243A6 | 4 | Include the buttons in the key numbering |
+| 0x243AA | 4 | Send every button to the note handler |
+| 0x2452C | 4 | Widen the key range accepted by the note handler |
+| 0x24556 | 8 | Ignore the stored octave and transposition |
+| 0x24574 | 6 | Note-on: keep sounding notes in reserved RAM |
+| 0x245A8 | 4 | Do not light an LED on note-on |
+| 0x24616 | 14 | Note-off: read from the same reserved RAM |
+| 0x246AC | 16 | Build a key event from a knob turn, including its direction |
+| 0x246BC | 60 | Add command 24 (LEDs), and the code that turns them off at startup |
+| 0x24A88 | 4 | Stop the HOME LED from blinking |
+| 0x25BCC | 4 | Call the knob code above |
+| 0x25BD0 | 4 | Remove two instructions that are no longer needed |
+| 0x28A0A | 6 | Check for commands 22, 23 and 24 before the stock commands |
+| 0x55EEC | 4 | Lower the heap ceiling by 256 bytes to reserve RAM |
+| 0x83F78 | 6 | Turn the backlight on before flash is written |
+| 0x8754E | 88 | Key scan: output the LED columns |
+| 0x87620 | 4 | Replace the stock pixel-write command with a no-op |
+| 0x886DE | 146 | Rewrite the key scan: read the keys, control the backlight, light the LEDs |
+| 0x8878C | 4 | Change the scan period from 10 to 32 frames |
+
+- Five sites are new since v2.0.0: 0x04898, 0x18E4C, 0x24556, 0x246BC and 0x8754E. The code at 0x2216C and
+  0x886DE also differs from v2.0.0.
+- Commands 22 to 24 are MIDI SysEx commands: 22 draws one image line, 23 sets the brightness and turns the display on or
+  off, and 24 sets the LEDs.
+- The version string at 0x4EA64 changes from `FM-1_015` to `FM-1_213`. The digits must add up to 6, like the stock `015`.
+- One padding byte in the EQ name (flash offset 0x9229A) changes from 0xFF to 0xCB, and the checksums are recomputed.
 
 ## v2.0.0
 

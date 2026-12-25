@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y9vR3E0ffW3GdxnXEzGKgjn+AINZVc+dVCTPlB2Of4c='; style-src 'sha256-Yjx1N4T/GrmYf47Fwh4jRkwu+U7LwGUMo6tkCJ23PoU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nwBBQWedR7rdB3spCaImPHWxx4yljjiZBpCq0k2s9zk='; style-src 'sha256-Yjx1N4T/GrmYf47Fwh4jRkwu+U7LwGUMo6tkCJ23PoU='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FM-1 Macropad Firmware</title>
 <style>:root {
@@ -97,16 +97,16 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
   var STR = {
     en: {
       title: 'FM-1 Macropad Firmware',
-      closed: 'The browser patcher is no longer available. Download v2.0.0 from the release page.',
+      closed: 'The browser patcher is no longer available. Download v2.1.0 from the release page.',
       readme: 'README (read this first)',
-      release: 'v2.0.0 release page',
+      release: 'v2.1.0 release page',
       monitor: 'Input monitor (Chrome / Edge)'
     },
     ja: {
       title: 'FM-1 マクロパッド化ファームウェア',
-      closed: 'パッチャーの公開は終了しました。v2.0.0 は配布ページからダウンロードしてください。',
+      closed: 'パッチャーの公開は終了しました。v2.1.0 は配布ページからダウンロードしてください。',
       readme: '説明書 (先にお読みください)',
-      release: 'v2.0.0 の配布ページ',
+      release: 'v2.1.0 の配布ページ',
       monitor: '入力モニター (Chrome・Edge)'
     }
   };
@@ -123,7 +123,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
     $('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
     $('lang-ja').setAttribute('aria-pressed', String(lang === 'ja'));
     $('readme-link').href = REPO + (lang === 'ja' ? '/blob/main/README.ja.md' : '#readme');
-    $('release-link').href = REPO + '/releases/tag/v2.0.0';
+    $('release-link').href = REPO + '/releases/tag/v2.1.0';
   }
 
   function setup() {

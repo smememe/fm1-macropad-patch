@@ -1,6 +1,6 @@
 # Flashing v1.1.0 (older version)
 
-**For v2.0.0, follow the [README](../README.md) ([日本語](../README.ja.md)). This page is only for v1.1.0**, the older version
+**For v2.1.0, follow the [README](../README.md) ([日本語](../README.ja.md)). This page is only for v1.1.0**, the older version
 that leaves the display off. The button names below are those of an older M-UPGRADE. In newer versions they are
 "Select firmware" and "Start upgrade".
 

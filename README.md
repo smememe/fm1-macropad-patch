@@ -1,8 +1,8 @@
 English | [日本語](README.ja.md)
 
-# FM-1 Macropad Firmware v2.0.0 (unofficial)
+# FM-1 Macropad Firmware v2.1.0 (unofficial)
 
-Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer. A total of 55 inputs (14 buttons, 27 keys, and 7 knobs turned either way) send USB-MIDI notes. The screen can show a clock, pictures and more, sent from [Patty](https://github.com/smememe/patty), an app for Mac and Windows by the same author.
+Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer. A total of 55 inputs (14 buttons, 27 keys, and 7 knobs turned either way) send USB-MIDI notes. The screen can show a clock, pictures and more, sent from [Patty](https://github.com/smememe/patty), an app for Mac and Windows by the same author. Patty can also light the button and key LEDs.
 
 ## Check this before you flash
 
@@ -11,7 +11,7 @@ Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer.
 - The device
 	- It is an M-VAVE FM-1
 - The firmware
-	- The device currently runs the official **V15** or **v1.1.0 from this repository**
+	- The device currently runs the official **V15**, or **v1.1.0 or v2.0.0 from this repository**
 	- **V16 has never been installed on it**
 
 ### Firmware version
@@ -24,6 +24,7 @@ Start M-UPGRADE and connect the FM-1 over USB. The version now on the device app
 | ---------------- | --------------------------- | ---------------------------------------------- |
 | `015`            | Official V15                | Yes (only if V16 has never been installed)     |
 | `051`            | v1.1.0 from this repository | Yes (same condition)                           |
+| `006`            | v2.0.0 from this repository | Yes (same condition)                           |
 | `014` / `009`    | Official V14 / V13          | Flash the official V15 (`FM-1_015.fwsc`) first (same condition) |
 | Anything else    | V16, etc. | Do not flash                                   |
 
@@ -42,16 +43,18 @@ If your device runs V14 or V13, flash V15 by following the same steps as in "Go 
 - If you are worried, back up everything on the device with [M-Flasher][2]. It is a third-party tool and has not been tried with this modified firmware
 - If you give away or sell a modified device, tell the new owner that it is modified
 
-## If you use v1.1.0
+## If you use v1.1.0 or v2.0.0
 
-- The version number on the device goes down from 51 to 6, but **6 is the newer one**
-- What changes is that the screen can show pictures and its brightness can be switched. The note numbers are the same
-- Do not use a file you downloaded earlier or made with the patcher. Download v2.0.0 again
+- The version number on the device is 51 for v1.1.0, 6 for v2.0.0 and 213 for v2.1.0. **213 is the newest**
+- New since v2.0.0: the LEDs can light up, the display can turn off at once, and the octave setting stored on the device no longer shifts the note numbers
+- If you come from v1.1.0, the screen can also show pictures and its brightness can be switched
+- The note numbers are the same
+- Do not use a file you downloaded earlier or made with the patcher. Download v2.1.0
 - You can flash it directly, without going back to the official V15
 
 ## What you need
 
-1. **The modified firmware**: `FM-1-macropad-v2.0.0.fwsc` from "Assets" on the [v2.0.0 release page](https://github.com/smememe/fm1-macropad-patch/releases/tag/v2.0.0). You do not need "Source code"
+1. **The modified firmware**: `FM-1-macropad-v2.1.0.fwsc` from "Assets" on the [v2.1.0 release page](https://github.com/smememe/fm1-macropad-patch/releases/tag/v2.1.0). You do not need "Source code"
 2. **M-UPGRADE**: from the M-VAVE Downloads page, get only the generic version for your computer (Windows / macOS). **`FM-1.fwsc` on the same page is V16. Do not download it**
 3. **The official V15** (for going back): [`FM-1_015.fwsc`][3]
 4. A USB cable that supports data transfer
@@ -62,15 +65,15 @@ Open Terminal (PowerShell on Windows) in the folder with the files, run the comm
 
 macOS:
 
-	shasum -a 256 FM-1-macropad-v2.0.0.fwsc FM-1_015.fwsc
+	shasum -a 256 FM-1-macropad-v2.1.0.fwsc FM-1_015.fwsc
 
 Windows:
 
-	Get-FileHash FM-1-macropad-v2.0.0.fwsc, FM-1_015.fwsc -Algorithm SHA256
+	Get-FileHash FM-1-macropad-v2.1.0.fwsc, FM-1_015.fwsc -Algorithm SHA256
 
 | File                        | SHA-256                                                            |
 | --------------------------- | ------------------------------------------------------------------ |
-| `FM-1-macropad-v2.0.0.fwsc` | `389f989b900bb5f211211bf009e46d696d3441329a0065f1b49bd1dcaa0c8095` |
+| `FM-1-macropad-v2.1.0.fwsc` | `4ecec199011283bfc0541c32da2a08ef1ba5792f175e65991e8053dfb091a5a4` |
 | `FM-1_015.fwsc`             | `db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a` |
 
 ## Flash it
@@ -79,9 +82,9 @@ Windows:
 
 1. Quit Patty, your DAW and any other app that uses MIDI. **Unplug every USB MIDI device except the FM-1** (other M-VAVE devices can also be offered as the one to flash)
 2. Connect the FM-1 over USB and start M-UPGRADE. Wait until "FM-1" and "Current firmware" appear (this can take about a minute)
-3. **Check once more that "Current firmware" is `015` (the official V15) or `051` (v1.1.0 from this repository), and that the device has never run V16. If you cannot confirm both, stop here**
-4. Click "Select firmware" and choose `FM-1-macropad-v2.0.0.fwsc`. "FM-1 · Version 006" appears under the file name. **If it shows anything else, do not flash.** This is **the version of the file you chose**, not the version on the device
-5. Click "Start upgrade" and wait until "Upgrade complete. Verified FM-1\_006" appears (about 50 seconds on the author's setup). If nothing starts, wait a little and click again. Taking a long time does not by itself mean it failed
+3. **Check once more that "Current firmware" is `015` (the official V15), `051` (v1.1.0 from this repository) or `006` (v2.0.0 from this repository), and that the device has never run V16. If you cannot confirm both, stop here**
+4. Click "Select firmware" and choose `FM-1-macropad-v2.1.0.fwsc`. "FM-1 · Version 213" appears under the file name. **If it shows anything else, do not flash.** This is **the version of the file you chose**, not the version on the device
+5. Click "Start upgrade" and wait until "Upgrade complete. Verified FM-1\_213" appears (about 50 seconds on the author's setup). If nothing starts, wait a little and click again. Taking a long time does not by itself mean it failed
 6. The device restarts by itself. The screen stays black and all LEDs are off. This is normal
 
 ## Check that it works
@@ -133,13 +136,21 @@ The screen brightness can be set to 100, 50 or 25%.
 
 - It works only over USB, not over Bluetooth
 - The picture disappears when the device is turned off
-- When the screen is set to off in Patty, or while the computer sleeps, a black picture is shown at 25% brightness. The screen is not completely off, so the backlight glows faintly
+- When the screen is set to off in Patty, a black picture is shown at 25% brightness. While the computer sleeps and after Patty quits, the display is turned off and the backlight is lowered to 25%. In both cases the screen is not completely off, so it may glow faintly
 	- There is a report that after the backlight was turned off completely, it did not come back on until the device was power-cycled. To be safe, this firmware never turns it off completely
 - If Patty quits unexpectedly, the last picture may stay on the screen. Starting Patty again fixes it
 
+## LEDs
+
+With Patty 1.1.0 or later, the LEDs of the 14 buttons and 27 keys can light up. In Patty's settings, choose whether they light only while pressed or stay on.
+
+- They do not light up without Patty
+- The harder you press a key, the brighter it lights
+- If Patty quits unexpectedly, LEDs may stay on. Starting Patty again fixes it
+
 ## Using an app other than Patty
 
-The FM-1 only sends MIDI notes, so you need an app that receives them and turns them into shortcuts. These apps also work, but only Patty can show pictures on the FM-1 screen.
+The FM-1 only sends MIDI notes, so you need an app that receives them and turns them into shortcuts. These apps also work, but only Patty can show pictures on the FM-1 screen or light its LEDs.
 
 | App | OS | Price | Notes |
 |---|---|---|---|
@@ -167,7 +178,7 @@ Do not use `FM-1.fwsc` (V16) from the Downloads page.
 - **M-UPGRADE does not find the device**: close all apps that use MIDI, reconnect the cable and restart M-UPGRADE
 - **On Windows, the device is connected but does not respond**: close Patty and reconnect the FM-1. If that does not help, restart Windows
 - **"A firmware that does not conform to the device was selected" appears**: choose the file again
-- **"Unable to upgrade" and "Create MIDI enumerator: -304" appear at the end (macOS)**: the firmware may have been written, with only the final check failing. Do not unplug the device. Wait a little and look at "Current firmware". If it shows the version of the file you chose (`006` or `015`), the update succeeded. This happened once on the author's device
+- **"Unable to upgrade" and "Create MIDI enumerator: -304" appear at the end (macOS)**: the firmware may have been written, with only the final check failing. Do not unplug the device. Wait a little and look at "Current firmware". If it shows the version of the file you chose (`213` or `015`), the update succeeded. This happened once on the author's device
 - **The update does not progress**: first, keep the device connected and wait. If M-UPGRADE reports a failure, keep the device connected, restart M-UPGRADE and flash again. The author has not tested how to recover from an interrupted update. If you are not sure what to do, take a picture of what is on the screen and post it in Issues
 - **The device does not start or behaves strangely**: if it starts, flash the official V15. If that does not help, try M-Flasher (it may not fix the problem)
 
@@ -175,19 +186,21 @@ Do not use `FM-1.fwsc` (V16) from the Downloads page.
 
 These results are from one FM-1 owned by the author (bought in August 2026). Since around autumn 2026, FM-1 units with different parts have also been on sale. Those have not been tested.
 
-| Item                                                                                                          | Status                                                                           |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [macOS] All 55 inputs, the screen, 3 brightness levels, waking from sleep                                     | Tested                                                                           |
-| [Windows] All 55 inputs, the screen, 3 brightness levels (Windows 11 on ARM in Parallels)                     | Tested                                                                           |
-| [Windows] Waking from sleep                                                                                   | Not tested                                                                       |
-| Starting up after the device is turned off and on again                                                       | Not tested on a real device \*1                                                      |
-| FM-1 units with different parts, sold since autumn 2026                                                       | Not tested                                                                       |
-| [macOS] M-UPGRADE v3.11.1211: V15 → v2.0.0 and v2.0.0 → V15                                                   | Tested (when going back to V15, only the final check failed, with error -304)     |
-| [macOS] M-UPGRADE v3.11.1211: v1.1.0 → v2.0.0                                                                 | Tested                                                                           |
+| Item | Status |
+| --- | --- |
+| [macOS] All 55 inputs, the screen, the LEDs | Tested |
+| [macOS] The screen turns off at once when the computer sleeps | Tested (on a prototype that differs only in its version number) |
+| [Windows] All 55 inputs, the screen, the LEDs (Windows 11 on ARM in Parallels) | Tested |
+| [Windows] Turning off during sleep and waking up | Not tested |
+| Starting up after the device is turned off and on again | Not tested on a real device \*1 |
+| FM-1 units with different parts, sold since autumn 2026 | Not tested |
+| [macOS] M-UPGRADE v3.11.1211: V15 → v2.1.0 and v2.1.0 → V15 | Tested |
+| [macOS] M-UPGRADE v3.11.1211: v2.0.0 → v2.1.0 | Not tested |
+| [macOS] M-UPGRADE v3.11.1211: v1.1.0 → v2.1.0 | Not tested (v1.1.0 → v2.0.0 was tested) |
 | [macOS] M-UPGRADE v3.11.1211: official V14 → V15 and official V13 → V15 | Tested |
-| [Windows] M-UPGRADE v3.11.1617: V15 → v2.0.0 and v2.0.0 → V15 (Windows 11 on ARM in Parallels)                | Tested                                                                           |
-| [Windows] Flashing from an x64 PC                                                                             | Not tested                                                                       |
-| An FM-1 with V16                                                                                              | Not supported                                                                    |
+| [Windows] Flashing v2.1.0 with M-UPGRADE | Not tested (with v2.0.0, V15 → v2.0.0 and back was tested on Windows 11 on ARM in Parallels) |
+| [Windows] Flashing from an x64 PC | Not tested |
+| An FM-1 with V16 | Not supported |
 
 \*1 The power switch on the author's FM-1 can no longer be operated. It seems to have broken when the device was opened to inspect the board. The switch breaks easily, so be careful if you open yours.
 
@@ -197,8 +210,8 @@ Bug reports are welcome in [Issues](../../issues). This is a personal hobby proj
 
 ## For developers
 
-- Every change in v2.0.0 is listed in [docs/PATCHES.md](docs/PATCHES.md). [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) explains how it works
-- `fm1patch.py` makes v1.1.0 only. It cannot make v2.0.0. See [docs/FLASHING.md](docs/FLASHING.md)
+- Every change in v2.1.0 is listed in [docs/PATCHES.md](docs/PATCHES.md). [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) explains how it works
+- `fm1patch.py` makes v1.1.0 only. It cannot make v2.0.0 or later. See [docs/FLASHING.md](docs/FLASHING.md)
 - The landing page (`docs/index.html`) and the input monitor (`docs/monitor.html`) are built from `web/src/`: `python3 web/build_web.py`. The browser patcher is no longer available
 - Tests need the official V15: `FM1_FWSC=/path/to/FM-1_015.fwsc python3 tests/test_patch.py` and `node tests/test_web.cjs /path/to/FM-1_015.fwsc`
 
