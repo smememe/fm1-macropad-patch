@@ -80,7 +80,9 @@ Windows:
 
 **Before you start:** the device restarts partway through and reconnects as a different USB device. Until it says the upgrade is complete, **do not unplug the cable, turn off the device, close M-UPGRADE or let the computer sleep**. If you use Windows in a virtual machine such as Parallels and are asked where to connect the device, choose Windows and allow the connection.
 
-1. Quit Patty, your DAW and any other app that uses MIDI. **Unplug every USB MIDI device except the FM-1** (other M-VAVE devices can also be offered as the one to flash)
+1. Quit Patty, your DAW and any other app that uses MIDI. **Unplug every USB MIDI device except the FM-1**
+	- Other M-VAVE devices can also be offered as the one to flash
+	- M-UPGRADE checks the connected MIDI devices one by one, so more devices take more time. On the author's setup, unplugging two other devices cut flashing from 1 min 43 s to 51 s
 2. Connect the FM-1 over USB and start M-UPGRADE. Wait until "FM-1" and "Current firmware" appear (this can take about a minute)
 3. **Check once more that "Current firmware" is `015` (the official V15), `051` (v1.1.0 from this repository) or `006` (v2.0.0 from this repository), and that the device has never run V16. If you cannot confirm both, stop here**
 4. Click "Select firmware" and choose `FM-1-macropad-v2.1.0.fwsc`. "FM-1 · Version 213" appears under the file name. **If it shows anything else, do not flash.** This is **the version of the file you chose**, not the version on the device
