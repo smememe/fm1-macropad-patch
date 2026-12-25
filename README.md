@@ -142,7 +142,14 @@ The screen brightness can be set to 100, 50 or 25%.
 
 ## LEDs
 
-With Patty 1.1.0 or later, the LEDs of the 14 buttons and 27 keys can light up. In Patty's settings, choose whether they light only while pressed or stay on.
+With Patty 1.1.0 or later, the LEDs of the 14 buttons and 27 keys can light up. Choose how they light with "LEDライト" (LED lights) in Patty's settings.
+
+| Option | How the LEDs light |
+|---|---|
+| OFF | They stay off (default) |
+| PUSH (gray circle) | Dim, only while pressed |
+| PUSH (white circle) | Bright, only while pressed |
+| ON | Always dim, and bright where you press |
 
 - They do not light up without Patty
 - The harder you press a key, the brighter it lights
@@ -150,7 +157,7 @@ With Patty 1.1.0 or later, the LEDs of the 14 buttons and 27 keys can light up. 
 
 ## Using an app other than Patty
 
-The FM-1 only sends MIDI notes, so you need an app that receives them and turns them into shortcuts. These apps also work, but only Patty can show pictures on the FM-1 screen or light its LEDs.
+The FM-1 only sends MIDI notes, so you need an app that receives them and turns them into shortcuts. The apps below can run shortcuts, but they cannot show pictures on the FM-1 screen or light its LEDs.
 
 | App | OS | Price | Notes |
 |---|---|---|---|
