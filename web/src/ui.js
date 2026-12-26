@@ -6,16 +6,16 @@
   var STR = {
     en: {
       title: 'FM-1 Macropad Firmware',
-      closed: 'The browser patcher is no longer available. Download v2.1.0 from the release page.',
+      closed: 'The browser patcher is no longer available. Download v2.3.0 from the release page.',
       readme: 'README (read this first)',
-      release: 'v2.1.0 release page',
+      release: 'v2.3.0 release page',
       monitor: 'Input monitor (Chrome / Edge)'
     },
     ja: {
       title: 'FM-1 マクロパッド化ファームウェア',
-      closed: 'パッチャーの公開は終了しました。v2.1.0 は配布ページからダウンロードしてください。',
+      closed: 'パッチャーの公開は終了しました。v2.3.0 は配布ページからダウンロードしてください。',
       readme: '説明書 (先にお読みください)',
-      release: 'v2.1.0 の配布ページ',
+      release: 'v2.3.0 の配布ページ',
       monitor: '入力モニター (Chrome・Edge)'
     }
   };
@@ -32,7 +32,7 @@
     $('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
     $('lang-ja').setAttribute('aria-pressed', String(lang === 'ja'));
     $('readme-link').href = REPO + (lang === 'ja' ? '/blob/main/README.ja.md' : '#readme');
-    $('release-link').href = REPO + '/releases/tag/v2.1.0';
+    $('release-link').href = REPO + '/releases/tag/v2.3.0';
   }
 
   function setup() {

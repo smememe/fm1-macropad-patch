@@ -4,8 +4,8 @@ A short summary of the analysis behind the patch. The firmware container and the
 first worked out in [AL-255/FM-1-RE](https://github.com/AL-255/FM-1-RE); this project builds on that work
 and ports the macropad changes to the official V15 firmware.
 
-The sections below describe v1.1.0. v2.0.0 and v2.1.0 handle keys, buttons and knobs the same way; what differs is
-in "What v2.0.0 changes" and "What v2.1.0 changes" at the end.
+The sections below describe v1.1.0. Later versions handle keys, buttons and the seven knobs the same way; what differs is
+in "What v2.0.0 changes", "What v2.1.0 changes" and "What v2.3.0 changes" at the end.
 
 ## The firmware file
 
@@ -80,3 +80,13 @@ nothing, but the backlight is not changed, so the screen still glows faintly.
   sleeps and when it quits. The backlight is still never turned off completely.
 - **Octave**: the octave and transposition stored on the device are ignored, so the note numbers are always the same.
 - **Version string**: `FM-1_213` has the same digit sum as `FM-1_015`.
+
+## What v2.3.0 changes
+
+- **MASTER knob**: the handler for this knob no longer changes the volume. When the position changes, it sends the position
+  as control change 102 (value 0–127, channel 1). Patty uses it to switch between action sets.
+- **Asking for the position**: command 26 makes the firmware send the current position once. Patty asks when the device is
+  connected, because the position is not always sent at startup.
+- **Sound**: the sound generator returns at once, so the unit makes no sound. Without this, the volume could no longer be
+  turned down with MASTER.
+- **Version string**: `FM-1_231` has the same digit sum as `FM-1_015`.

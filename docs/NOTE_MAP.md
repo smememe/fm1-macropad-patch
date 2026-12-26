@@ -52,5 +52,5 @@ All messages are on MIDI channel 1. See the [layout diagram](layout.svg) for whe
 | KNOB4 | 92 | 100 |
 | PRESETS | 93 | 101 |
 
-MASTER is the volume knob and sends no MIDI. The unit still makes sound when you use it, so turn MASTER down
-when using the FM-1 as a macro pad.
+In v2.3.0, MASTER sends no notes. It sends its position as control change 102 (value 0–127, channel 1), and the unit
+makes no sound. In v2.1.0 and earlier, MASTER is the volume knob and sends no MIDI, and the unit still makes sound.
