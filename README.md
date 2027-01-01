@@ -219,7 +219,7 @@ These results are from one FM-1 owned by the author (bought in August 2026). Sin
 | [macOS] The screen turns off at once when the computer sleeps | Tested (on a prototype of v2.1.0; this part is the same in v2.3.0) |
 | [Windows] All 55 inputs, the screen, the LEDs, the MASTER knob (Windows 11 on ARM in Parallels) | Tested |
 | [Windows] Turning off during sleep and waking up | Not tested |
-| Starting up after the device is turned off and on again | Not tested on a real device \*1 |
+| Starting up after the device is turned off and on again | Tested |
 | FM-1 units with different parts, sold since autumn 2026 | Not tested |
 | [macOS] M-UPGRADE v3.11.1211: V15 → v2.3.0 and v2.3.0 → V15 | Tested |
 | [macOS] M-UPGRADE v3.11.1211: v2.1.0 → v2.3.0 | Tested |
@@ -227,8 +227,6 @@ These results are from one FM-1 owned by the author (bought in August 2026). Sin
 | [Windows] Flashing v2.3.0 with M-UPGRADE | Not tested (with v2.0.0, V15 → v2.0.0 and back was tested on Windows 11 on ARM in Parallels) |
 | [Windows] Flashing from an x64 PC | Not tested |
 | An FM-1 with V16 | Not supported |
-
-\*1 The power switch on the author's FM-1 can no longer be operated. It seems to have broken when the device was opened to inspect the board. The switch breaks easily, so be careful if you open yours.
 
 ## Support
 
