@@ -2,7 +2,9 @@ English | [日本語](README.ja.md)
 
 # FM-1 Macropad Firmware v2.3.0 (unofficial)
 
-Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer. A total of 55 inputs (14 buttons, 27 keys, and 7 knobs turned either way) send USB-MIDI notes. The screen can show a clock, pictures and more, sent from [Patty](https://github.com/smememe/patty), an app for Mac and Windows by the same author. The MASTER knob switches between action sets in Patty.
+<img src="docs/images/display.png" width="320" alt="The FM-1 screen showing the date, the time, a picture of a record and a song title">
+
+Modified firmware that turns the M-VAVE FM-1 into a macro pad for your computer. A total of 55 inputs (14 buttons, 27 keys, and 7 knobs turned either way) send USB-MIDI notes. The screen can show a clock, pictures and more, sent from [Patty](https://github.com/smememe/patty), an app for Mac and Windows by the same author. The MASTER knob adjusts the FM-1 screen or the cheat sheet that Patty shows on your computer.
 
 ## Check this before you flash
 
@@ -48,7 +50,7 @@ If you need to flash V15 first, do it by following the same steps as in "Go back
 
 - The version number on the device is 51 for v1.1.0, 6 for v2.0.0, 213 for v2.1.0 and 231 for v2.3.0. **231 is the newest** (there was no v2.2.0 release)
 - Two things are new since v2.1.0. If you do not need the MASTER knob, you do not have to update
-	- The MASTER knob switches between action sets in Patty (1.2.0 or later)
+	- With Patty 1.3.0 or later, the MASTER knob adjusts the FM-1 screen or the cheat sheet
 	- The device no longer makes any sound
 - If you come from v2.0.0, also new: the LEDs can light up, the display can turn off at once, and the octave setting stored on the device no longer shifts the note numbers
 - If you come from v1.1.0, the screen can also show pictures and its brightness can be switched
@@ -164,7 +166,7 @@ With Patty 1.1.0 or later, the LEDs of the 14 buttons and 27 keys can light up. 
 
 ## MASTER knob
 
-With Patty 1.2.0 or later, turn the MASTER knob to the left, top or right to switch between action sets (sets of actions assigned to the buttons). See the [Patty README](https://github.com/smememe/patty#アクションセットを切り替える) (in Japanese).
+With Patty 1.3.0 or later, turn the MASTER knob to adjust the FM-1 screen (brightness, what it shows, or the bars) or the cheat sheet (size or opacity). Choose one of these in Patty. See the [Patty README](https://github.com/smememe/patty/blob/main/README.en.md#fm-1-master-knob).
 
 - You cannot assign any other action to the MASTER knob
 - It no longer works as a volume knob
@@ -197,7 +199,7 @@ Do not use `FM-1.fwsc` (V16) from the Downloads page.
 
 - **The screen stays dark**: on some devices this may happen when the brightness is lowered or when the computer wakes from sleep. Make sure no update is running, then turn the FM-1 off and on again. If it keeps happening, use 100% as your normal brightness
 - **The diagram lights up but a shortcut does not work**: check what is assigned in your app and its velocity conditions
-- **Turning the MASTER knob does not switch anything**: check that the firmware is v2.3.0 and that Patty is 1.2.0 or later. Nothing switches unless two or more action sets are turned on
+- **Turning the MASTER knob does not change anything**: check that the firmware is v2.3.0 and that Patty is 1.3.0 or later. Nothing changes if MASTER is set to OFF in Patty
 - **M-UPGRADE does not find the device**: close all apps that use MIDI, reconnect the cable and restart M-UPGRADE
 - **On Windows, the device is connected but does not respond**: close Patty and reconnect the FM-1. If that does not help, restart Windows
 - **"A firmware that does not conform to the device was selected" appears**: choose the file again

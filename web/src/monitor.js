@@ -32,15 +32,15 @@
       input: 'MIDI 入力',
       allInputs: 'すべての入力',
       start: '接続する',
-      startHint: 'ブラウザが MIDI 機器の使用許可を求めます。',
+      startHint: 'ブラウザが MIDI デバイスの使用許可を求めます。',
       noSupport: 'このブラウザは Web MIDI に対応していません。Chrome か Edge で開いてください。',
-      denied: 'MIDI 機器へのアクセスが許可されませんでした。ブラウザの設定で許可してから、ページを再読み込みしてください。',
+      denied: 'MIDI デバイスへのアクセスが許可されませんでした。ブラウザの設定で許可してから、ページを再読み込みしてください。',
       noInputs: 'MIDI 入力が見つかりません。FM-1 を USB でつないでください。',
       listening: '受信中',
       log: '最近の入力',
       clear: '消去',
       on: 'オン', off: 'オフ',
-      cw: '時計回り', ccw: '反時計回り',
+      cw: '右に回す', ccw: '左に回す',
       other: 'FM-1 のノートではありません',
       back: 'パッチャーと README'
     }

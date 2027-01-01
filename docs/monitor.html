@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3dxbtzIk3rSUBNLBbDDoqKTpSAu3BRD2YPxlDXrTSj4='; style-src 'sha256-gHO5odZWgnI6o8+5JUz7G22HjxOQHGn8jl+1mOP5Q1o='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SaGWqiIhv9QkomNKDKX1CTTZjBlJEB0ohAffvj6A1QQ='; style-src 'sha256-gHO5odZWgnI6o8+5JUz7G22HjxOQHGn8jl+1mOP5Q1o='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FM-1 Input Monitor</title>
 <style>:root {
@@ -145,8 +145,8 @@ var FM1Layout = (function () {
     },
     ja: {
       title: 'FM-1 ノート番号 (MIDI チャンネル 1)',
-      legend: 'ボタン・鍵盤：押すとノートオン、離すとノートオフ。　ノブ：時計回り / 反時計回り（ノートオンのみ）',
-      master: 'MIDIなし', screen: '画面'
+      legend: 'ボタン・鍵盤：押すとノートオン、離すとノートオフ。　ノブ：右に回す / 左に回す（ノートオンのみ）',
+      master: 'MIDIなし', screen: 'ディスプレイ'
     }
   };
 
@@ -291,15 +291,15 @@ if (typeof module !== 'undefined') module.exports = FM1Layout;
       input: 'MIDI 入力',
       allInputs: 'すべての入力',
       start: '接続する',
-      startHint: 'ブラウザが MIDI 機器の使用許可を求めます。',
+      startHint: 'ブラウザが MIDI デバイスの使用許可を求めます。',
       noSupport: 'このブラウザは Web MIDI に対応していません。Chrome か Edge で開いてください。',
-      denied: 'MIDI 機器へのアクセスが許可されませんでした。ブラウザの設定で許可してから、ページを再読み込みしてください。',
+      denied: 'MIDI デバイスへのアクセスが許可されませんでした。ブラウザの設定で許可してから、ページを再読み込みしてください。',
       noInputs: 'MIDI 入力が見つかりません。FM-1 を USB でつないでください。',
       listening: '受信中',
       log: '最近の入力',
       clear: '消去',
       on: 'オン', off: 'オフ',
-      cw: '時計回り', ccw: '反時計回り',
+      cw: '右に回す', ccw: '左に回す',
       other: 'FM-1 のノートではありません',
       back: 'パッチャーと README'
     }

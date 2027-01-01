@@ -84,7 +84,8 @@ nothing, but the backlight is not changed, so the screen still glows faintly.
 ## What v2.3.0 changes
 
 - **MASTER knob**: the handler for this knob no longer changes the volume. When the position changes, it sends the position
-  as control change 102 (value 0–127, channel 1). Patty uses it to switch between action sets.
+  as control change 102 (value 0–127, channel 1). Patty uses it to adjust the FM-1 screen
+  or the cheat sheet.
 - **Asking for the position**: command 26 makes the firmware send the current position once. Patty asks when the device is
   connected, because the position is not always sent at startup.
 - **Sound**: the sound generator returns at once, so the unit makes no sound. Without this, the volume could no longer be
